@@ -4,6 +4,12 @@ This repository contains MATLAB scripts for analyzing **slope stability problems
 
 ---
 
+## GNU Octave implementation
+
+See the [companion GNU Octave repository](https://github.com/Beremi/slope_stability_octave) for the Octave implementation.
+
+---
+
 ## 📁 Repository Structure (folder 'slope_stability')
 
 - **`slope_stability_*.m`: Main driver scripts for slope simulations in different configurations.**
