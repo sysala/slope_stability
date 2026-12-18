@@ -6,7 +6,15 @@ This repository contains MATLAB scripts for analyzing **slope stability problems
 
 ## GNU Octave implementation
 
-See the [companion GNU Octave repository](https://github.com/Beremi/slope_stability_octave) for the Octave implementation.
+The companion GNU Octave implementation, [Beremi/slope_stability_octave](https://github.com/Beremi/slope_stability_octave), is included as a git submodule in the `slope_stability_octave/` folder, pinned to the Octave release that matches this version. It runs the same drivers without a MATLAB license (Octave + OpenBLAS + librsb + HYPRE).
+
+```bash
+git clone --recurse-submodules https://github.com/sysala/slope_stability.git
+# or, in an existing clone:
+git submodule update --init
+```
+
+Note that the source archives GitHub attaches to releases do not contain the submodule content.
 
 ---
 

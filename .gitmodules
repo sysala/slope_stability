@@ -1,0 +1,3 @@
+[submodule "slope_stability_octave"]
+	path = slope_stability_octave
+	url = https://github.com/Beremi/slope_stability_octave.git
