@@ -41,7 +41,7 @@ function eps=penalty_parameters_3D(coord,elem)
       L23=sqrt((coord(1,W2)-coord(1,W3))^2+(coord(2,W2)-coord(2,W3))^2+(coord(3,W2)-coord(3,W3))^2);
       L14=sqrt((coord(1,W1)-coord(1,W4))^2+(coord(2,W1)-coord(2,W4))^2+(coord(3,W1)-coord(3,W4))^2);
       L24=sqrt((coord(1,W2)-coord(1,W4))^2+(coord(2,W2)-coord(2,W4))^2+(coord(3,W2)-coord(3,W4))^2);
-      L34=sqrt((coord(1,W3)-coord(1,W4))^2+(coord(2,W3)-coord(2,W4))^2+(coord(3,W2)-coord(3,W4))^2);
+      L34=sqrt((coord(1,W3)-coord(1,W4))^2+(coord(2,W3)-coord(2,W4))^2+(coord(3,W3)-coord(3,W4))^2);
       eps(i)=grho*min([L12,L13,L23,L14,L24,L34])/2;
      
   end % for cyclus
