@@ -7,9 +7,9 @@ function [coord,elem,elem_ed,edge_el,Q]= mesh_P2_2D(h,x1,x2,x3,y1,y2)
 %  slope stability geometry
 %
 %  input data:
-%    x1 - length of the body in front of the slope
+%    x1 - length of the body behind the slope (crest side)
 %    x2 - length of the slope in x-direction
-%    x3 - length of the body behind the slope
+%    x3 - length of the body in front of the slope (toe side)
 %    y1 - hight of the body below the slope
 %    y2 - height of the slope
 %    h  - discretization parameter  

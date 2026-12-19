@@ -44,11 +44,10 @@ function [c_bar, sin_phi] = reduction(c0, phi, psi, lambda, Davis_type)
         % Approach C: Conditional beta based on reduced friction angle versus dilatancy.
         c01 = c0 / lambda;
         phi1 = atan(tan(phi) / lambda);
-        if phi1 > psi
-            beta = cos(phi1) .* cos(psi) ./ (1 - sin(phi1) .* sin(psi));
-        else
-            beta = 1;
-        end
+        % Decide pointwise: beta = 1 wherever the reduced friction angle
+        % does not exceed the dilatancy angle.
+        beta = cos(phi1) .* cos(psi) ./ (1 - sin(phi1) .* sin(psi));
+        beta(~(phi1 > psi)) = 1;
         c0_lambda = beta .* c01;
         phi_lambda = atan(beta .* tan(phi1));
         c_bar = 2 * c0_lambda .* cos(phi_lambda);   

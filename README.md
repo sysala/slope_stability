@@ -72,7 +72,7 @@ agmg_folder = 'agmg'; % Make sure this folder exists and contains AGMG
 solver_type = 'DFGMRES_AGMG'; % Type of solver: "DIRECT", "DFGMRES_ICHOL", "DFGMRES_AGMG"
 ```
 
-If AGMG is not available set different solver, or the code falls back to `DFGMRES_ICHOL`.
+If AGMG is not available, the code falls back to `DFGMRES_HYPRE_BOOMERAMG` when the HYPRE MEX file has been built (see below), and otherwise to `DFGMRES_ICHOL`. We recommend building HYPRE BoomerAMG: incomplete Cholesky can break down or stall on the 3D problems.
 
 ---
 

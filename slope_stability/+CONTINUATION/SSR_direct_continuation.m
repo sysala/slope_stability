@@ -49,6 +49,11 @@ function [U, lambda_hist, omega_hist, Umax_hist, work_hist] = SSR_direct_continu
 lambda_hist = zeros(1, 1000);    % History of lambda values.
 omega_hist = zeros(1, 1000);     % History of omega values.
 eps = tol * 100;                  % Precision for numerical derivatives.
+if lambda_init <= eps
+    % The indicator omega is differentiated from a solution at lambda - eps.
+    error('SSR_direct_continuation: lambda_init (%g) must exceed 100*tol (%g).', ...
+          lambda_init, eps);
+end
 Umax_hist = zeros(1, 1000);      % History of maximum displacement values.
 work_hist = zeros(1, 1000);
 

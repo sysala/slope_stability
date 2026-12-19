@@ -39,8 +39,8 @@ mat_props = [6, 45, 0, 40000, 0.3, 20, 20];
 traction_normal = -50; 
 
 % Geometrical parameters
-x1 = 15;         % Length of the body in front of the slope
-x3 = 15;         % Length of the body behind the slope
+x1 = 15;         % Length of the body behind the slope (crest side)
+x3 = 15;         % Length of the body in front of the slope (toe side)
 y1 = 10;         % Height of the body below the slope
 y2 = 10;         % Height of the slope
 beta = 45*pi/180;     % Slope angle

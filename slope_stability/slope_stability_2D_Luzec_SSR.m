@@ -1,4 +1,4 @@
-%%  Heterogeneous slope in Doubrava-Kozinec and its stability (SSR methods)
+%%  Heterogeneous river embankment in Luzec and its stability (SSR methods)
 % =========================================================================
 %
 %  This program solves a 2D slope stability problem by the modified shear

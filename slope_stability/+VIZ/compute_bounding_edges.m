@@ -32,8 +32,12 @@ edge_node_inc = sparse(reshape(repmat(1:num_edges, 1, 2), [], 1), edges(:), 1, n
 edge_tri_inc = edge_node_inc * tri_node_inc';
 edge_tri_inc = edge_tri_inc == 2; % Each edge is incident to a triangle if both nodes are in the triangle
 
-[edge_tri,~,~] = find(edge_tri_inc');
-edge_tri=reshape(edge_tri,2,[]);
+% Triangles incident to each edge. On a closed surface every edge has two;
+% material interfaces in surf can give edges with three or more.
+[tri_id, edge_id] = find(edge_tri_inc');
+n_inc = accumarray(edge_id(:), 1, [num_edges 1]);
+tri_first = accumarray(edge_id(:), tri_id(:), [num_edges 1], @min);
+tri_last = accumarray(edge_id(:), tri_id(:), [num_edges 1], @max);
 
 % Compute unit normal for each triangle in surf_triangles
 % Assume 'coord' is a 3 x n matrix of node coordinates
@@ -48,10 +52,14 @@ v2 = tri_coords3 - tri_coords1;
 normals = cross(v1, v2, 2);
 normals = normals ./ vecnorm(normals, 2, 2);
 
-left_tri_norm = normals(edge_tri(1,:),:);
-right_tri_norm = normals(edge_tri(2,:),:);
+% Draw an edge between two triangles if they are not coplanar, and always
+% draw an edge with one triangle or with more than two.
+pair = n_inc == 2;
+left_tri_norm = normals(tri_first(pair),:);
+right_tri_norm = normals(tri_last(pair),:);
 
-idx_edge = abs(sum(left_tri_norm.*right_tri_norm, 2))<(1-1e-3);
+idx_edge = ~pair;
+idx_edge(pair) = abs(sum(left_tri_norm.*right_tri_norm, 2))<(1-1e-3);
 
 edges_on_edge = edges(idx_edge,:);
 

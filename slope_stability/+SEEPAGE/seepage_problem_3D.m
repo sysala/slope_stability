@@ -11,7 +11,7 @@ function [pw, grad_p, mater_sat]=seepage_problem_3D...
   n_p=size(elem,1);           % number of nodes per element
 
   % penalty parameter dependent on the element size
-  eps=SEEPAGE.penalty_parameters_3D(coord,elem);
+  eps=SEEPAGE.penalty_parameters_3D(coord,elem,grho);
 
   % values of the penalization parameter at integration points
   eps_int=kron(eps,ones(1,n_q));

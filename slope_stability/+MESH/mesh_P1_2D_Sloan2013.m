@@ -8,9 +8,9 @@ function [coord,elem, mater]= mesh_P1_2D_Sloan2013...
 %  slope stability geometry
 %
 %  input data:
-%    x1  - length of the body in front of the slope
+%    x1  - length of the body behind the slope (crest side)
 %    x2  - length of the slope in x-direction
-%    x3  - length of the body behind the slope
+%    x3  - length of the body in front of the slope (toe side)
 %    y1  - hight of the foundation
 %    y2  - height of the slope
 %    y11 - height of the foundation below the weaker zone

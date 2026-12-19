@@ -8,8 +8,7 @@
 %  with different densities are considered. For P2 elements, the 7-point 
 %  Gauss quadrature is used. To find the safety factor of the SSR method, 
 %  two continuation techniques are available: direct and indirect. 
-%  A benchmark with a homogeneous slope is considered. A heterogeneous 
-%  slope from the locality Doubrava-Kozinec is considered, 
+%  A heterogeneous slope from the locality Doubrava-Kozinec is considered, 
 %  see (Sysala et al., NAG 2021).
 %
 % ======================================================================
@@ -37,13 +36,13 @@ Davis_type='B';
 % for these parameters. Each row of the table represents one subdomain. If 
 % a homogeneous body is considered, only one row is prescribed.
 mat_props = ...
-   [9,  26, 0, 16000, 0.4, 20.3, 20.7;  % Subdomain #1
-    2,  33, 0, 16000, 0.4, 19.0, 20.5;  % Subdomain #2
-    5,  27, 0, 16000, 0.4, 19.4, 21.4;  % Subdomain #3
-    3,  13, 0, 16000, 0.4, 20.0, 20.5;  % Subdomain #4
-    5,  27, 0, 16000, 0.4, 19.4, 21.4;  % Subdomain #5 (same as #3)
-    3,  13, 0, 16000, 0.4, 20.0, 20.5;  % Subdomain #6 (same as #4)
-    1,  45, 0, 16000, 0.4, 20.5, 20.6]; % Subdomain #7
+   [9,  26, 0,  16000, 0.40, 20.7, 20.3;  % Subdomain #1: neogene clay
+    2,  33, 0,  14000, 0.28, 20.5, 19.0;  % Subdomain #2: sand
+    5,  27, 0,  27000, 0.35, 21.4, 19.4;  % Subdomain #3: clayey sand
+    3,  13, 0,  10000, 0.40, 20.5, 20.0;  % Subdomain #4: quaternary clay
+    5,  27, 0,  27000, 0.35, 21.4, 19.4;  % Subdomain #5: clayey sand (as #3)
+    3,  13, 0,  10000, 0.40, 20.5, 20.0;  % Subdomain #6: quaternary clay (as #4)
+    1,  45, 0, 140000, 0.20, 20.6, 20.5]; % Subdomain #7: gravel
 
 %% Data from the reference element
 % quadrature points and weights for volume integration

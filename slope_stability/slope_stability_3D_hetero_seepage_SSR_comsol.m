@@ -1,4 +1,4 @@
-%%  Stability of a homogeneous slope with seepage in 3D
+%%  Stability of a heterogeneous concave slope with seepage in 3D (COMSOL mesh)
 % =========================================================================
 %
 %  This program solves a 3D slope stability problem by the modified shear
@@ -7,9 +7,9 @@
 %  standard finite elements (P1 or P2) and meshes with different densities
 %  are considered. For P2 elements, the 11-point Gauss quadrature is used.
 %  To find the safety factor of the SSR method, two continuation techniques
-%  are available: direct and indirect. A bechmark problem on a homogeneous
-%  slope with unconfined seepage is considered. It is possible to change
-%  geometrical parameters and mesh density.
+%  are available: direct and indirect. A benchmark problem on a
+%  heterogeneous concave slope with unconfined seepage is considered on
+%  the mesh generated in COMSOL Multiphysics.
 %
 % ======================================================================
 %
@@ -174,8 +174,7 @@ materials = cellfun(@(x) cell2struct(num2cell(x), fields, 2), num2cell(mat_props
 
 % Assemble the vector of volume forces.
 % Volume forces at integration points, size (f_V_int) = (3, n_int)
-% f_V_int = [-grad_p(1,:); -grad_p(2,:)-gamma; -grad_p(3,:)];
-f_V_int = [zeros(1, n_int); -gamma; zeros(1, n_int)];
+f_V_int = [-grad_p(1,:); -grad_p(2,:)-gamma; -grad_p(3,:)];
 % Compute the vector of volume forces.
 f_V = ASSEMBLY.vector_volume_3D(elem, coord, f_V_int, HatP, WEIGHT);
 
@@ -274,10 +273,9 @@ end
 if direct_on
     % VIZ.draw_saturation_2D(coord,elem,mater_sat);
     VIZ.draw_mesh_3D(coord,surf);
-    VIZ.draw_quantity_3D_old(coord,surf,zeros(size(coord)),pw,x1,x2,x3,y1,y2,z);
-    % VIZ.plot_pore_pressure_3D(pw,coord,elem);
-    VIZ.plot_displacements_3D(U3, coord, elem);
-    VIZ.plot_deviatoric_strain_3D(U3, coord, elem, B);
+    VIZ.plot_pore_pressure_3D(pw,coord,surf);
+    VIZ.plot_displacements_3D(U2, coord, elem);
+    VIZ.plot_deviatoric_strain_3D(U2, coord, elem, B);
     % Visualization of the curve: omega -> lambda for direct continuation.
     figure; hold on; box on; grid on;
     plot(omega_hist2, lambda_hist2, '-o');

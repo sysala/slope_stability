@@ -30,8 +30,16 @@ solver_type = upper(string(solver_type));
 is_agmg_present = LINEAR_SOLVERS.check_agmg_present(agmg_folder);
 
 if solver_type == "DFGMRES_AGMG" && is_agmg_present == 0
-    warning('AGMG not found. Switching to DFGMRES_ICHOL.');
-    solver_type = "DFGMRES_ICHOL";
+    % Prefer the other algebraic multigrid if its MEX binding is built:
+    % incomplete Cholesky can break down or stall on large 3D problems.
+    if exist('hypre_boomeramg_mex', 'file') == 3
+        warning('AGMG not found. Switching to DFGMRES_HYPRE_BOOMERAMG.');
+        solver_type = "DFGMRES_HYPRE_BOOMERAMG";
+    else
+        warning(['AGMG not found. Switching to DFGMRES_ICHOL. ', ...
+            'For 3D problems build HYPRE BoomerAMG (./setup_hypre_mex.sh).']);
+        solver_type = "DFGMRES_ICHOL";
+    end
 end
 
 switch solver_type

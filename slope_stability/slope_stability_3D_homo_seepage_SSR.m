@@ -229,10 +229,9 @@ end
 if direct_on
     % VIZ.draw_saturation_2D(coord,elem,mater_sat);
     VIZ.draw_mesh_3D(coord,surf);
-    VIZ.draw_quantity_3D_old(coord,surf,zeros(size(coord)),pw,x1,x2,x3,y1,y2,z);
-    % VIZ.plot_pore_pressure_3D(pw,coord,elem);
-    VIZ.plot_displacements_3D(U3, coord, elem);
-    VIZ.plot_deviatoric_strain_3D(U3, coord, elem, B);
+    VIZ.plot_pore_pressure_3D(pw,coord,surf);
+    VIZ.plot_displacements_3D(U2, coord, elem);
+    VIZ.plot_deviatoric_strain_3D(U2, coord, elem, B);
     % Visualization of the curve: omega -> lambda for direct continuation.
     figure; hold on; box on; grid on;
     plot(omega_hist2, lambda_hist2, '-o');
@@ -245,8 +244,7 @@ end
 if indirect_on
     % VIZ.draw_saturation_2D(coord,elem,mater_sat);
     VIZ.draw_mesh_3D(coord,surf);
-    VIZ.draw_quantity_3D_old(coord,surf,zeros(size(coord)),pw,x1,x2,x3,y1,y2,z);
-    % VIZ.plot_pore_pressure_3D(pw,coord,elem);
+    VIZ.plot_pore_pressure_3D(pw,coord,surf);
     VIZ.plot_displacements_3D(U3, coord, elem);
     VIZ.plot_deviatoric_strain_3D(U3, coord, elem, B);
     % Visualization of the curve: omega -> lambda for indirect continuation.

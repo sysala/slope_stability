@@ -59,7 +59,7 @@ function pw=newton_flow(pw_init,conduct0,Q_w,weight,B,C,K_D,wc,...
         fprintf('\n'); 
         break
     end
-    if it>it_max
+    if it>=it_max
         warning('Newton solver does not converge.')
         fprintf(    'stopping criterion=%e ',crit);
         fprintf('\n'); 

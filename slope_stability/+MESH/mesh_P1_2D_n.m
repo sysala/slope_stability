@@ -7,9 +7,9 @@ function [coord,elem,surf,neumann,Q]=mesh_P1_2D_n(N_h,x1,x2,x3,y1,y2)
 %
 %  input data (integers):
 %    N_h      - an integer defining a density of a uniform mesh
-%    x1       - length of the body in front of the slope
+%    x1       - length of the body behind the slope (crest side)
 %    x2       - length of the the slope in x-direction
-%    x3       - length of the body behind the slope
+%    x3       - length of the body in front of the slope (toe side)
 %    y1       - hight of the body below the slope
 %    y2       - height of the slope
 %
@@ -37,7 +37,7 @@ function [coord,elem,surf,neumann,Q]=mesh_P1_2D_n(N_h,x1,x2,x3,y1,y2)
 
   N_x = (x1+x2+x3)*N_h; % number of segments in x direction
   N_y = (y1+y2)*N_h;    % number of segments in y direction
-  N1_x=(x1+x2)*N_h;     % number of segments in x direction in front of the slope    
+  N1_x=(x1+x2)*N_h;     % number of segments in x direction behind and along the slope    
   N2_x=N_x-N1_x;        % number of segments in x direction right from the slope
   N1_y=y1*N_h;          % number of segments in y direction below the slope
   N2_y=N_y-N1_y;        % number of segments in y direction in the slope

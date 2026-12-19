@@ -1,5 +1,5 @@
 
-function eps=penalty_parameters_3D(coord,elem)
+function eps=penalty_parameters_3D(coord,elem,grho)
 % =========================================================================
 %
 %  This function determines the penalization parameters for the unconfined 
@@ -10,6 +10,9 @@ function eps=penalty_parameters_3D(coord,elem)
 %               a number of nodes 
 %    elem     - n_p x n_e array containing numbers of nodes defining each
 %               element, n_e = number of elements. 
+%    grho     - specific weight of water (optional, default 9.81 kN/m^3).
+%               The parameter of an element is grho times half of its
+%               shortest edge.
 %
 %  output data:
 %    eps -  1 x n_e array containing the penalty parameters for each
@@ -22,7 +25,9 @@ function eps=penalty_parameters_3D(coord,elem)
 % Initialization:
 %
   n_e=size(elem,2);   % number of elements (triangles)
-  grho=9.81;          % specific weight of water
+  if nargin < 3 || isempty(grho)
+    grho=9.81;        % specific weight of water (default)
+  end
   eps=zeros(1,n_e);
   
 %
