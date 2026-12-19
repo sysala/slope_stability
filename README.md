@@ -144,6 +144,42 @@ These codes are focused on the solution of slope stability problems in 2D and 3D
 
 
 ---
+
+## 📄 Technical report
+
+The technical report [Slope Stability in Matlab, version 1.0.0 (PDF)](docs/technical_report_v1.0.0.pdf) describes the methods, the use of the software and all benchmarks. It also documents the validation against COMSOL Multiphysics and the comparison of the MATLAB and GNU Octave implementations.
+
+---
+
+## 📖 How to cite
+
+The MATLAB code and its GNU Octave implementation together form the software *Slope Stability in Matlab*, version 1.0.0. Please cite it as follows.
+
+Stanislav Sysala, Michal Béreš, Tomáš Luber and Simona Bérešová. *Slope Stability in Matlab*, version 1.0.0 [software], 2026. https://github.com/sysala/slope_stability/releases/tag/v1.0.0
+
+```bibtex
+@software{slope_stability_1_0_0,
+  author  = {Sysala, Stanislav and B{\'e}re{\v{s}}, Michal and Luber, Tom{\'a}{\v{s}} and B{\'e}re{\v{s}}ov{\'a}, Simona},
+  title   = {Slope Stability in Matlab},
+  version = {1.0.0},
+  year    = {2026},
+  url     = {https://github.com/sysala/slope_stability/releases/tag/v1.0.0}
+}
+```
+
+Please cite the release that you use together with the papers on its methods, in particular:
+
+S. Sysala, M. Béreš, S. Bérešová, T. Luber, Z. Michalec: Advanced continuation and iterative methods for slope stability analysis in 3D. Computers & Structures 315, 2025, 107842, [doi:10.1016/j.compstruc.2025.107842](https://doi.org/10.1016/j.compstruc.2025.107842)
+
+Further papers on the methods are listed under [References](#-references).
+
+---
+
+## 🙏 Acknowledgement
+
+The research was co-funded by the European Union under the project INODIN, no. CZ.02.01.01/00/23_020/0008487 and the project FESSAP, no. CZ.01.01.01/01/22_002/0000621.
+
+---
 ## 📝 References
 
 The used methods and algorithms have been developed within the following papers:
