@@ -1,4 +1,4 @@
-# Slope Stability Using LL and SSR Methods
+# Slope Stability in MATLAB
 
 This repository contains MATLAB scripts for analyzing **slope stability problems** in 2D and 3D using the **Limit Load (LL)** and **Shear Strength Reduction (SSR)** methods. The code supports various configurations of **finite elements**, **material models**, **continuation methods**, and **linear solvers**.
 
