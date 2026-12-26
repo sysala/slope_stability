@@ -78,7 +78,7 @@ function [coord_mid, elem_mid, surf]= midpoints_P2(coord,elem)
        [row2,col2]=find(elem==V1);
        j=setdiff(intersect(col1,col2),i);
        if ~isempty(j)
-          % This case means that the edge V2-V3 is the intersection of the
+          % This case means that the edge V3-V1 is the intersection of the
           % elements i and j.
           v=elem(:,j);
           if V1==v(1)
@@ -90,7 +90,7 @@ function [coord_mid, elem_mid, surf]= midpoints_P2(coord,elem)
           end
        else
           ind_s=ind_s+1;  
-          surf(:,ind_s)=[V3; V2; n_n+ind];
+          surf(:,ind_s)=[V1; V3; n_n+ind];
        end
       end % if (for the edge V3-V1)
       
@@ -105,7 +105,7 @@ function [coord_mid, elem_mid, surf]= midpoints_P2(coord,elem)
        [row2,col2]=find(elem==V2);
        j=setdiff(intersect(col1,col2),i);
        if ~isempty(j)
-          % This case means that the edge V2-V3 is the intersection of the
+          % This case means that the edge V1-V2 is the intersection of the
           % elements i and j.
           v=elem(:,j);
           if V2==v(1)
@@ -117,7 +117,7 @@ function [coord_mid, elem_mid, surf]= midpoints_P2(coord,elem)
           end
        else
           ind_s=ind_s+1;  
-          surf(:,ind_s)=[V3; V2; n_n+ind];
+          surf(:,ind_s)=[V2; V1; n_n+ind];
        end
       end % if (for the edge V1-V2)
       

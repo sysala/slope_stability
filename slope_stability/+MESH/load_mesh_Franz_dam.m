@@ -1,6 +1,5 @@
 function [coord, elem, Q, mater, surf] = load_mesh_Franz_dam(elem_type, path)
-%LOAD_MESH_LUZEC Summary of this function goes here
-%   Detailed explanation goes here
+%LOAD_MESH_FRANZ_DAM Load the Franz dam mesh, supports and material indices.
   
   % coordinates and Dirichlet nodes
   coord=load([path 'coordinates.txt'])';
@@ -26,15 +25,6 @@ function [coord, elem, Q, mater, surf] = load_mesh_Franz_dam(elem_type, path)
     coord=[coord, coord_mid];
     elem=[elem; elem_mid];
   end
-  
-  % logical array representing the Dirichlet boundary conditions
-  x_max=max(coord(1,:));
-  x_min=min(coord(1,:));
-  y_min=min(coord(2,:));
-  n_n=size(coord,2);
-  Q=false(2,n_n);
-  Q(1,:) = (coord(1,:)>x_min+0.2)&(coord(2,:)>y_min+0.2)&(coord(1,:)<x_max-0.2) ;
-  Q(2,:) = coord(2,:)>y_min+0.2 ;
 
+  Q = MESH.displacement_mask_2D(coord);
 end
-

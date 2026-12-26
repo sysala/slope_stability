@@ -13,7 +13,7 @@ function [coord_mid,elem_mid,surf]=midpoints_P4(coord,elem)
 %
 %  output data:
 %    coord_mid - coordinates of midpoints
-%    elem_mid - 10 x n_e array containing numbers of midpoints in each
+%    elem_mid - 12 x n_e array containing numbers of midpoints in each
 %               element
 %    surf    -  5 x n_surf arrays containg numbers of nodal 
 %               points defining edges of the domain boundary 
@@ -125,7 +125,7 @@ function [coord_mid,elem_mid,surf]=midpoints_P4(coord,elem)
           end
        else
           ind_s=ind_s+1;  
-          surf(:,ind_s)=[V1; V2; n_n+ind+1; n_n+ind+2; n_n+ind+3];
+          surf(:,ind_s)=[V2; V3; n_n+ind+1; n_n+ind+2; n_n+ind+3];
        end
        ind=ind+3;
       end % if (for the edge V2-V3)
@@ -164,7 +164,7 @@ function [coord_mid,elem_mid,surf]=midpoints_P4(coord,elem)
           end
        else
           ind_s=ind_s+1;  
-          surf(:,ind_s)=[V1; V2; n_n+ind+1; n_n+ind+2; n_n+ind+3];
+          surf(:,ind_s)=[V3; V1; n_n+ind+1; n_n+ind+2; n_n+ind+3];
        end
        ind=ind+3;
       end % if (for the edge V3-V1)

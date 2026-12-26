@@ -47,7 +47,7 @@ function surf= surf_P1_2D(elem)
        j=setdiff(intersect(col1,col2),i);
        if isempty(j)
           ind_s=ind_s+1;  
-          surf(:,ind_s)=[V3; V2];
+          surf(:,ind_s)=[V1; V3];
        end
            
       % analysis of the edge V1-V2
@@ -57,7 +57,7 @@ function surf= surf_P1_2D(elem)
        j=setdiff(intersect(col1,col2),i);
        if isempty(j)
           ind_s=ind_s+1;  
-          surf(:,ind_s)=[V3; V2];
+          surf(:,ind_s)=[V2; V1];
        end
       
   end % for cyclus over elements
