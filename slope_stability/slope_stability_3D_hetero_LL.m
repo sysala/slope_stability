@@ -121,15 +121,15 @@ f = ASSEMBLY.vector_volume_3D(elem, coord, f_V_int, HatP, WEIGHT);
 
 %% Input parameters for the indirect continuation method
 
-d_t_min = 1e-3;                   % Minimal increment of t.
-step_max = 100;                   % Maximum number of continuation steps.
+slope_tol = 5e-3;              % Stop when the relative load-work slope is below this value.
+step_max = 200;                   % Maximum number of continuation steps.
 LL_omega_max = 8e7;               % Maximum value of omega.
 % (Other parameters such as r_damp are not needed here.)
 
 %% Input parameters for Newton's solvers
 it_newt_max = 200;                % Number of Newton's iterations.
 it_damp_max = 10;                % Number of iterations within line search.
-tol = 1e-4;                      % Relative tolerance for Newton's solvers.
+tol = 1e-6;                      % Relative tolerance for Newton's solvers.
 r_min = 1e-4;                    % Basic minimal regularization of the stiffness matrix.
 
 %% Defining linear solver
@@ -174,7 +174,7 @@ U_elast = U_elast / 2;
 
 % Run the indirect continuation method for the LL method.
 [U, t_hist, omega_hist, U_max_hist] = CONTINUATION.LL_indirect_continuation(...
-    d_omega_ini, d_t_min, step_max, LL_omega_max, ...
+    d_omega_ini, slope_tol, step_max, LL_omega_max, ...
     it_newt_max, it_damp_max, tol, r_min, K_elast, U_elast, Q, f, ...
     constitutive_matrix_builder, linear_system_solver.copy());
 

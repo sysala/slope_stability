@@ -1,5 +1,5 @@
 function [U, t_hist, omega_hist, U_max_hist] = LL_indirect_continuation( ...
-    d_omega_ini, d_t_min, step_max, omega_max, ...
+    d_omega_ini, slope_tol, step_max, omega_max, ...
     it_newt_max, it_damp_max, tol, r_min, K_elast, U_elast, Q, f, ...
     constitutive_matrix_builder, linear_system_solver)
 %--------------------------------------------------------------------------
@@ -18,16 +18,17 @@ function [U, t_hist, omega_hist, U_max_hist] = LL_indirect_continuation( ...
 %
 % INPUT ARGUMENTS:
 %   d_omega_ini - Initial increment of omega.
-%   d_t_min     - Critical lower bound for the increment d_t of the load factor t.
-%   step_max    - Maximum number of load steps.
+%   slope_tol   - Stop when |(delta t / delta omega) * omega / t| falls
+%                 below this value. Set to zero to disable plateau detection.
+%   step_max    - Maximum history length, including the unloaded state.
 %   omega_max   - Maximum value of the control parameter omega.
 %   it_newt_max - Maximum number of Newton iterations per step.
 %   it_damp_max - Maximum number of damping steps for each Newton iteration.
 %   tol         - Tolerance for stopping Newton's method.
 %   r_min       - Basic regularization parameter for the stiffness matrix.
 %   K_elast     - Elastic stiffness matrix.
-%   U_elast     - Elastic displacement field (initial guess).
-%   Q           - Logical array (3 x n_n) restricting Dirichlet boundary DOFs.
+%   U_elast     - Elastic predictor scaled to the initial work d_omega_ini.
+%   Q           - Logical mask of free displacement components.
 %   f           - External load vector.
 %   constitutive_matrix_builder - Object to build the constitutive force vector 
 %                                 and tangent operator.
@@ -51,9 +52,8 @@ omega       = 0;              % Current control parameter.
 omega_old   = 0;              % Previous value of omega.
 d_omega     = d_omega_ini;    % Current increment of omega.
 t           = 0;              % Current load parameter.
-U           = U_elast;        % Current displacement (start from elastic solution).
+U           = zeros(size(U_elast));  % The initial history entry is (omega,t) = (0,0).
 U_old       = U;              % Previous displacement.
-U_ini       = U;              % Initial guess for Newton in each step.
 
 % For limiting repeated halving of d_omega.
 n_omega     = 0;              % Number of consecutive reductions in d_omega.
@@ -63,7 +63,7 @@ n_omega_max = 5;              % Maximum number of reductions allowed.
 step = 1;
 
 % Main continuation loop.
-while true
+while step < step_max
     
     fprintf('\nStep = %d\n', step+1);
     
@@ -75,8 +75,16 @@ while true
         d_omega  = omega_it - omega; 
     end
 
-    % Simple initial guess for this step.
-    if step > 1
+    if omega_it <= omega
+        disp('Cannot increase omega further.');
+        break;
+    end
+
+    % Keep the predictor at the requested work, even if the first step
+    % was clipped by omega_max or halved after a failed Newton solve.
+    if step == 1
+        U_ini = (omega_it / d_omega_ini) * U_elast;
+    else
         U_ini = d_omega * (U - U_old) / (omega - omega_old) + U; 
     end
 
@@ -116,16 +124,31 @@ while true
         U_max   = max(U_total);
         U_max_hist(step) = U_max;
         
-        % Display iteration information.
-        fprintf('   t = %g, d_t = %g, omega = %g, d_omega = %g, U_max = %g\n', ...
-                t, d_t, omega, d_omega, U_max);
-        
-        % If the scaled increase in lambda is minimal, stop continuation.
-        if (d_t < d_t_min)
-            disp('Minimal increment of lambda was achieved.');
+        % Project equilibrium onto the accepted displacement increment.
+        % A gap between t_check and t reveals residual work along this step.
+        V = U(Q) - U_old(Q);
+        work = f(Q)' * V;
+        t_check = NaN;
+        if work > eps * norm(f(Q)) * norm(V)
+            F = constitutive_matrix_builder.build_F_reduced(U);
+            t_check = (F(Q)' * V) / work;
+        end
+
+        % A small step after a Newton retry need not indicate a plateau.
+        % The relative slope is one for a linear response through the origin.
+        slope = NaN;
+        if t > 0
+            slope = (d_t / (omega - omega_old)) * (omega / t);
+        end
+        fprintf(['  accepted: t=%.10g, d_t=%.6g, omega=%.10g, d_omega=%.6g, ', ...
+                 'U_max=%.6g, slope=%.6g, t_check=%.10g\n'], ...
+                 t, d_t, omega, d_omega, U_max, slope, t_check);
+
+        if abs(slope) < slope_tol
+            disp('The load factor has levelled off.');
             break;
         end
-        
+
         % Criterion for the change of d_omega.
         if (newton_its < 20) && (step > 2) && ...
            ((t_hist(step) - t_hist(step-1)) < 0.9 * (t_hist(step-1) - t_hist(step-2)))
@@ -139,15 +162,11 @@ while true
         break;
     end
     if omega >= omega_max
-        disp('Maximal omega was achieved.');
+        disp('Maximum work reached. The last factor is for this work.');
         break;
     end
-    % if U_max > U_max_stop
-    %     disp('Maximal displacement achieved.');
-    %     break;
-    % end
     if step >= step_max
-        disp('Maximal number of steps was reached.');
+        disp('State limit reached before the plateau or maximum work.');
         break;
     end
 
